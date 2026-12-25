@@ -195,7 +195,7 @@ window.VCGeo = (() => {
     order.forEach(o => siteEls[o.id].classList.toggle("sel", o.id === id));
     const n = siteEls[id]; n.parentNode.appendChild(n); // draw on top
     selBox.innerHTML = `
-      <p class="eyebrow">${STATUS[c.status]} · ${c.src === "research" ? "From the research decks" : "Public reports, not yet verified"}</p>
+      <p class="eyebrow">${STATUS[c.status]} · ${c.src === "research" ? "From the research decks" : c.src === "checked" ? "Checked Dec 2026: Epoch AI and company statements" : "Public reports, not yet verified"}</p>
       <h3>${esc(c.name)}</h3>
       <p class="geo-place">${esc(c.place)}</p>
       <dl><dt>Capacity</dt><dd class="num">${esc(c.mwNote || fmtMW(c.mw))}</dd><dt>Who</dt><dd>${esc(opsText(c))}</dd></dl>
@@ -212,7 +212,7 @@ window.VCGeo = (() => {
     <div class="stat"><span class="v">${fmtMW(known[0].mw)}</span><span class="k">${esc(known[0].name)} (${esc(known[0].place)}), the largest site listed</span></div>`;
 
   // ── Table view ──
-  document.getElementById("geoTable").innerHTML = `<table><thead><tr><th>Site</th><th>Where</th><th>Who</th><th class="r">Capacity</th><th>Status</th><th>Source</th></tr></thead><tbody>${order.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.place)}</td><td>${esc(opsText(c))}</td><td class="r">${fmtMW(c.mw)}</td><td>${STATUS[c.status]}</td><td>${c.src === "research" ? "Research" : "Public"}</td></tr>`).join("")}</tbody></table>`;
+  document.getElementById("geoTable").innerHTML = `<table><thead><tr><th>Site</th><th>Where</th><th>Who</th><th class="r">Capacity</th><th>Status</th><th>Source</th></tr></thead><tbody>${order.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.place)}</td><td>${esc(opsText(c))}</td><td class="r">${fmtMW(c.mw)}</td><td>${STATUS[c.status]}</td><td>${c.src === "research" ? "Research" : c.src === "checked" ? "Checked" : "Public"}</td></tr>`).join("")}</tbody></table>`;
 
   apply(); select(known[0].id);
   return { mount() {} };
