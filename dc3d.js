@@ -93,7 +93,7 @@ window.VCDC = (() => {
       <p><b>What AI changes.</b> ${esc(c.ai)}</p>
       <p class="dc-fact">${esc(c.fact)}</p>
       <p class="dc-who"><b>Who makes it</b><span>${c.who.map(w => `<em>${esc(coName[w] || w)}</em>`).join("")}</span></p>
-      <a href="#map">Find it on the value chain map →</a>`;
+      <a href="#map">Find it on the market map →</a>`;
     if (ready) paintHighlight();
   }
 

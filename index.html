@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <title>AI Value Chain</title>
-<meta name="description" content="How the AI industry fits together, from chip tools to apps: an interactive value chain map, live inference prices, a world map of AI campuses, energy and water figures, and quizzes.">
+<meta name="description" content="How the AI industry fits together, from chips to data centers: an interactive market map, a 3D data center, a world map of AI campuses, and energy and water figures.">
 <link rel="canonical" href="https://exasolver.com/">
 <meta property="og:title" content="AI Value Chain">
-<meta property="og:description" content="How the AI industry fits together, from chip tools to apps: an interactive value chain map, live inference prices, a world map of AI campuses, energy and water figures, and quizzes.">
+<meta property="og:description" content="How the AI industry fits together, from chips to data centers: an interactive market map, a 3D data center, a world map of AI campuses, and energy and water figures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://exasolver.com/">
 <meta property="og:image" content="https://exasolver.com/og-image.png">
@@ -625,6 +625,7 @@
     .bars { grid-template-columns: minmax(80px, 34%) 1fr; }
     .mapview .stage { height: 70vh; min-height: 420px; }
   }
+  nav a[hidden], .next a[hidden], .steps a[hidden] { display: none !important; }
 </style>
 
 <header class="mast gutter">
@@ -635,15 +636,15 @@
     </a>
     <nav aria-label="Pages">
       <a href="#overview">Overview</a>
-      <a href="#map">Chain map</a>
       <a href="#chips">Chips</a>
       <a href="#datacenters">Data centers</a>
-      <a href="#world">World map</a>
       <a href="#inside">3D data center</a>
+      <a href="#world">World map</a>
+      <a href="#environment">Environment</a>
+      <a href="#map">Market map</a>
+      <a href="#inference">Inference</a>
       <a href="#models">Models &amp; money</a>
       <a href="#training">Training</a>
-      <a href="#inference">Inference</a>
-      <a href="#environment">Environment</a>
       <a href="#humans">Humans</a>
       <a href="#bci">Brain interfaces</a>
       <a href="#education">Education</a>
@@ -708,7 +709,7 @@
       <section>
         <h2>Explore</h2>
         <div class="next">
-          <a href="#map">Open the interactive map</a>
+          <a href="#map">Open the market map</a>
           <a href="#chips">How chips get made</a>
           <a href="#datacenters">Who builds the data centers</a>
           <a href="#models">Where the money goes</a>
@@ -937,7 +938,7 @@
         </div>
       </section>
       <p class="keynote">Sites marked "From the research decks" use the decks' locations and figures. The others are public announcements as of mid-2026 that haven't been checked against the research yet. Hubs have no capacity figure because estimates vary widely between sources.</p>
-      <div class="next"><a href="#inside">Next: inside a data center →</a><a href="#datacenters">Who builds them</a></div>
+      <div class="next"><a href="#environment">Next: energy and water →</a><a href="#datacenters">Who builds them</a></div>
     </div>
   </div>
 
@@ -980,7 +981,7 @@
         </div>
         <p class="prose">Every watt that goes into the racks comes out as heat. That's why the power and cooling suppliers in this model, such as Vertiv, Schneider Electric and Eaton, have grown alongside Nvidia.</p>
       </section>
-      <div class="next"><a href="#world">See the campuses on the world map</a><a href="#models">Next: models &amp; money →</a></div>
+      <div class="next"><a href="#world">Next: the world's AI campuses →</a><a href="#models">Models &amp; money</a></div>
     </div>
   </div>
 
@@ -1331,7 +1332,7 @@
         </div>
         <p class="keynote">Compiled 19 November 2026. Per-token values are derived on this page unless a source states them directly.</p>
       </section>
-      <div class="next"><a href="#education">Test yourself in Education →</a><a href="#world">See where the campuses are</a></div>
+      <div class="next"><a href="#map">Next: the market map →</a><a href="#world">See where the campuses are</a><a href="#education">Test yourself in Education</a></div>
     </div>
   </div>
 
@@ -1654,6 +1655,17 @@
   const nRes = VC.companies.filter(c => c.src === "research").length;
   document.getElementById("credit").textContent =
     `${VC.research.credit}: the "AI chain value" decks (general, hardware, real estate). ${nRes} of the ${VC.companies.length} companies here have figures from that research; the rest are seed data that hasn't been verified yet.`;
+
+  // ── Menu ──
+  // Pages left out of the menu. They still open from their own address (#training and so on), so old links keep working.
+  // To put a page back in the menu, take its name out of this list.
+  const MENU_HIDDEN = ["inference", "models", "training", "humans", "bci", "education"];
+  document.querySelectorAll("nav a").forEach(a => { a.hidden = MENU_HIDDEN.includes(a.getAttribute("href").slice(1)); });
+  // On pages still in the menu, links to hidden pages are hidden too; hidden pages keep all their links.
+  document.querySelectorAll("[data-view]").forEach(v => {
+    if (MENU_HIDDEN.includes(v.dataset.view)) return;
+    v.querySelectorAll('a[href^="#"]').forEach(a => { if (MENU_HIDDEN.includes(a.getAttribute("href").slice(1))) a.hidden = true; });
+  });
 
   // ── Routing ──
   const VIEWS = ["overview", "map", "chips", "datacenters", "world", "inside", "models", "training", "inference", "environment", "humans", "bci", "education"];
