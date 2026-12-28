@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <title>AI Value Chain</title>
-<meta name="description" content="How the AI industry fits together, from chips to data centers: an interactive market map, a 3D data center, a world map of AI campuses, and energy and water figures.">
+<meta name="description" content="How the AI industry fits together, from chips to data centers: an interactive market map, a 3D data center, a world map of AI campuses, daily inference prices, and energy and water figures.">
 <link rel="canonical" href="https://exasolver.com/">
 <meta property="og:title" content="AI Value Chain">
-<meta property="og:description" content="How the AI industry fits together, from chips to data centers: an interactive market map, a 3D data center, a world map of AI campuses, and energy and water figures.">
+<meta property="og:description" content="How the AI industry fits together, from chips to data centers: an interactive market map, a 3D data center, a world map of AI campuses, daily inference prices, and energy and water figures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://exasolver.com/">
 <meta property="og:image" content="https://exasolver.com/og-image.png">
@@ -1659,7 +1659,7 @@
   // ── Menu ──
   // Pages left out of the menu. They still open from their own address (#training and so on), so old links keep working.
   // To put a page back in the menu, take its name out of this list.
-  const MENU_HIDDEN = ["inference", "models", "training", "humans", "bci", "education"];
+  const MENU_HIDDEN = ["models", "training", "humans", "bci", "education"];
   document.querySelectorAll("nav a").forEach(a => { a.hidden = MENU_HIDDEN.includes(a.getAttribute("href").slice(1)); });
   // On pages still in the menu, links to hidden pages are hidden too; hidden pages keep all their links.
   document.querySelectorAll("[data-view]").forEach(v => {
