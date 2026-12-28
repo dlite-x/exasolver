@@ -112,10 +112,10 @@
   // ── Price against speed (needs a signed run) ──
   function drawSpeed(m) {
     const box = document.getElementById("infSpeed"), sp = m.speed;
-    if (!sp || sp.hosts.length < 3) { box.innerHTML = `<p class="keynote">No speed figures for ${esc(m.name)} yet. OpenRouter only returns latency and throughput to signed requests, so they appear once the collector runs with an API key.</p>`; return; }
+    if (!sp || sp.hosts.length < 3) { box.innerHTML = `<p class="keynote">${D.signed ? `Fewer than three hosts of ${esc(m.name)} have speed figures on OpenRouter right now, so there is nothing to compare yet.` : `No speed figures for ${esc(m.name)} yet. OpenRouter only returns latency and throughput to signed requests.`}</p>`; return; }
     const W = 640, H = 260, L = 46, R = 16, T = 14, B = 40, hs = sp.hosts;
     const xmax = Math.max(...hs.map(h => h.pout)) * 1.1, ymax = Math.max(...hs.map(h => h.thr)) * 1.12, X = v => L + v / xmax * (W - L - R), Y = v => T + (1 - v / ymax) * (H - T - B);
-    const xs = xmax > 2 ? Math.ceil(xmax / 5) : 0.1, ys = ymax > 200 ? 50 : 25, xt = [], yt = [];
+    const xs = xmax > 2 ? Math.ceil(xmax / 5) : 0.1, ys = ymax > 400 ? 100 : ymax > 200 ? 50 : 25, xt = [], yt = [];
     for (let v = 0; v <= xmax; v += xs) xt.push(+v.toFixed(2)); for (let v = 0; v <= ymax; v += ys) yt.push(v);
     const named = new Set([...hs].sort((a, b) => b.thr - a.thr).slice(0, 3).concat([...hs].sort((a, b) => a.pout - b.pout).slice(0, 1)));
     box.innerHTML = `<div class="figscroll"><svg class="inf-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Each host of ${esc(m.name)} plotted by output price and output speed">
